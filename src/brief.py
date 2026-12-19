@@ -19,7 +19,9 @@ def build(
     original, rerun = read(comparison)
     first, second = read(trials)
     total, clean, other = read(ledger)
-    micro_base, micro_sft, vendor, removed = read(checks)
+    arms = {r["arm"]: r for r in read(checks)}
+    micro_base, micro_sft = arms["Base-393491"], arms["SFT-400407"]
+    vendor, removed = arms["With-vendor"], arms["Without-vendor"]
     fields = "\n".join(
         f"| {r['field']} | [{r['proposed_test']}]({r['reference']}) |"
         for r in read(proposals)
