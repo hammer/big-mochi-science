@@ -1,5 +1,5 @@
 study,arm,attempts,correct,accuracy,capped,blank
-Micro,Base 393491,30,11,36.7,,
-Micro,SFT 400407,30,21,70.0,,
-Diamond,With vendor,30,26,86.7,0,0
-Diamond,Without vendor,30,19,63.3,0,1
+Micro,Base-393491,30,11,36.7,,
+Micro,SFT-400407,30,21,70.0,,
+Diamond,With-vendor,30,26,86.7,0,0
+Diamond,Without-vendor,30,19,63.3,0,1
