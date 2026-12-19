@@ -1,0 +1,246 @@
+spec_version: "0.1.0"
+label: Can Mochi check a scientific result?
+description: >-
+  Evidence for Marin's next science run. Recompute the seven-benchmark comparison
+  under two SFT evaluations and audit completion, sampling and transfer separately.
+tags: [Marin, evaluation, science, post-training]
+
+inputs:
+  scores:
+    path: inputs/scores.csv
+    description: Full Mini science scores as published, on a 0–100 scale. Trials are counts, not weights.
+  genomeqa:
+    path: inputs/genomeqa.csv
+    description: Eight SFT runs on the same 100 questions. Seed zero appears twice per policy.
+  chat:
+    path: inputs/chat.csv
+    description: Win and loss counts over all chat pairs and over pairs with two clean stops.
+  gpqa:
+    path: inputs/gpqa.csv
+    description: Micro checkpoint comparison and separate Diamond science removal experiment.
+  trajectory:
+    path: inputs/trajectory.csv
+    description: Held-out text metrics from 109 evaluations at a fixed 4,096-token window.
+  extension:
+    path: inputs/long_context.csv
+    description: Bits per byte at a fixed 262,144-token window before and after context extension.
+  mixture:
+    path: inputs/mixture.csv
+    description: Available tokens and phase weights by Harrier embedding cluster and quality tier.
+  packs:
+    path: inputs/sft_packs.csv
+    description: Selected Lean and Science v2 stores from the SFT manifest.
+  snowball:
+    path: inputs/snowball.csv
+    description: Snowball pass rates by Lean interface and additional SFT treatment.
+  mochi_lean:
+    path: inputs/mochi_lean.csv
+    description: Mochi proof pilot counts across three scheduling policies.
+  timing:
+    path: inputs/timing.csv
+    description: RL updates 60–149 grouped by final digit.
+  pauses:
+    path: inputs/pauses.csv
+    description: Polaris reply lengths after six evaluation pauses.
+  proposals:
+    path: inputs/proposals.csv
+    description: Candidate transfer tests in seven disciplines. These are proposals.
+  original_prose:
+    path: original/report.txt
+    description: Publication copy and chart positions, frozen on 19 December 2026.
+  original_figures:
+    path: original/figures.json
+    description: Frozen chart series for the dated edition, isolated from future changes to the live analysis.
+  original_links:
+    path: original/references.json
+    description: Link targets for the published report.
+  original_style:
+    path: original/style.css
+    description: Print and screen styles including the original fonts.
+  original_script:
+    path: original/app.js
+    description: Navigation, figure controls and PDF download.
+  font_notices:
+    path: original/font.txt
+    description: Font license notices for the interactive edition.
+  original_pdf:
+    path: original/Big-Mochi-2.pdf
+    description: Published ten-page PDF embedded in the interactive report.
+
+decisions:
+  sft_evaluation:
+    label: Which SFT evaluation should we use?
+    rationale: >-
+      Both scorecards use checkpoint 400407. Compare them against the same RL 200 scores
+      to see whether the sign of the measured difference survives a change of evaluation.
+    options:
+      original:
+        label: Original SFT evaluation
+        description: The comparison published with the RL run. The original sampling settings are uncertain.
+      rerun:
+        label: Separate SFT rerun
+        description: The mini3 evaluation, with differences in code and judges.
+      pooled:
+        label: Pool both SFT evaluations
+        excluded: The two evaluations used different protocols. Averaging would conceal the sensitivity.
+
+universes:
+  original:
+    label: Original comparison
+    decisions: {sft_evaluation: original}
+  rerun:
+    label: Same checkpoint retested
+    derived_from: original
+    decisions: {sft_evaluation: rerun}
+
+outputs:
+  scorecard:
+    type: table
+    format: csv
+    label: Science score by benchmark
+    inputs: [scores]
+    decisions: [sft_evaluation]
+    recipe:
+      command: python src/analyze.py scorecard {inputs.scores} {decisions.sft_evaluation} {output}
+  gain:
+    type: metric
+    format: json
+    label: RL minus SFT in points
+    description: Mean of the seven differences. Each benchmark counts once.
+    inputs: [scorecard]
+    recipe:
+      command: python src/analyze.py gain {inputs.scorecard} {output}
+  comparison:
+    type: table
+    format: csv
+    label: Sensitivity to the SFT evaluation
+    inputs: [scorecard#original, scorecard#rerun]
+    recipe:
+      command: python src/analyze.py comparison {inputs.scorecard#original} {inputs.scorecard#rerun} {output}
+  sensitivity:
+    type: figure
+    format: svg
+    label: Change by benchmark
+    inputs: [scorecard#original, scorecard#rerun]
+    recipe:
+      command: python src/figure.py {inputs.scorecard#original} {inputs.scorecard#rerun} {output}
+  sampling:
+    type: table
+    format: csv
+    label: GenomeQA on fixed SFT weights
+    inputs: [genomeqa]
+    recipe:
+      command: python src/analyze.py repeats {inputs.genomeqa} {output}
+  sampling_gain:
+    type: metric
+    format: json
+    label: Change in raw GenomeQA accuracy in points
+    inputs: [sampling]
+    recipe:
+      command: python src/analyze.py sampling_gain {inputs.sampling} {output}
+  ledger:
+    type: table
+    format: csv
+    label: Paired chat outcomes
+    inputs: [chat]
+    recipe:
+      command: python src/analyze.py ledger {inputs.chat} {output}
+  sft_checks:
+    type: table
+    format: csv
+    label: Two separate GPQA comparisons
+    inputs: [gpqa]
+    recipe:
+      command: python src/analyze.py gpqa {inputs.gpqa} {output}
+  coverage:
+    type: table
+    format: csv
+    label: Natural sciences in pre-training and selected SFT stores
+    inputs: [mixture, packs]
+    recipe:
+      command: python src/analyze.py training {inputs.mixture} {inputs.packs} {output}
+  prediction:
+    type: table
+    format: csv
+    label: Text prediction across two stages
+    inputs: [trajectory, extension]
+    recipe:
+      command: python src/analyze.py text_prediction {inputs.trajectory} {inputs.extension} {output}
+  transfer:
+    type: table
+    format: csv
+    label: Snowball pass rate changes in points
+    inputs: [snowball]
+    recipe:
+      command: python src/analyze.py lean {inputs.snowball} {output}
+  pilot:
+    type: table
+    format: csv
+    label: Mochi proof attempts
+    inputs: [mochi_lean]
+    recipe:
+      command: python src/analyze.py proof_pilot {inputs.mochi_lean} {output}
+  schedule:
+    type: table
+    format: csv
+    label: Timing of the reward dip
+    inputs: [timing, pauses]
+    recipe:
+      command: python src/analyze.py schedule {inputs.timing} {inputs.pauses} {output}
+  brief:
+    type: report
+    format: md
+    label: GitHub reading copy
+    inputs: [comparison, sensitivity, sampling, sampling_gain, ledger, sft_checks, proposals]
+    recipe:
+      command: >-
+        python src/brief.py {inputs.comparison} {inputs.sensitivity} {inputs.sampling}
+        {inputs.sampling_gain} {inputs.ledger} {inputs.sft_checks} {inputs.proposals} {output}
+  interactive:
+    type: report
+    format: html
+    label: Original interactive report
+    description: Reassemble the dated edition and check its hash against the published Gist.
+    inputs: [original_prose, original_links, original_style, original_script, font_notices,
+             original_pdf, original_figures]
+    recipe:
+      command: >-
+        python original/publish.py {inputs.original_prose} {inputs.original_links}
+        {inputs.original_style} {inputs.original_script} {inputs.font_notices}
+        {inputs.original_pdf} {inputs.original_figures} {output}
+
+findings:
+  baseline:
+    label: The apparent RL advantage depends on the SFT evaluation
+    claim: The mean difference changes sign when the team retests the same SFT weights.
+    scope: Seven Full Mini science benchmarks. Different evaluation conditions prevent causal attribution.
+    evidence:
+      - artifact: gain#original
+      - artifact: gain#rerun
+      - artifact: sensitivity
+  decoding:
+    label: Sampling sensitivity
+    claim: The same SFT model answered more GenomeQA questions correctly and hit the cap less often under the second sampling policy.
+    scope: Raw counts on repeated items. The benchmark score uses question weights.
+    evidence:
+      - artifact: sampling
+      - artifact: sampling_gain
+  completion:
+    label: Completion and chat wins
+    claim: Most net chat wins occurred outside pairs where both models finished cleanly.
+    scope: All chat tasks. A clean stop alone cannot establish that the answer is usable.
+    evidence:
+      - artifact: ledger
+  supervision:
+    label: Keeping science examples
+    claim: The GPQA Diamond arm with vendor science examples got more answers right. Neither arm hit the cap.
+    scope: A separate SFT experiment with one run per arm and 30 questions.
+    evidence:
+      - artifact: sft_checks
+  interface:
+    label: The proof interface matters
+    claim: On Snowball, Goedel led with feedback and Nemotron led in one reply on both proof benchmarks.
+    scope: The Mochi pilot measured a different model under different conditions.
+    evidence:
+      - artifact: transfer
+      - artifact: pilot

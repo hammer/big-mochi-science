@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+node_modules/
+_build/
+.plugins/
+.DS_Store
+.ruff_cache/

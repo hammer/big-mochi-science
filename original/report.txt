@@ -1,0 +1,85 @@
+%%brief|How science entered the mix|Pre-training|Can Mochi check a scientific result?
+<div class="opener">
+<div class="top"><span>MARIN &nbsp;/&nbsp; BIG MOCHI 2</span><span>19 DEC 2026</span></div>
+<h1>Can Mochi check a<br> scientific result?</h1>
+<p class="deck">Big Mochi’s 7.2-point lead on science questions disappeared when we retested its predecessor under different conditions. Did training help Mochi finish more answers, or did it also improve the science?</p>
+{{curve}}
+</div>
+
+<h2>How science entered pre-training</h2>
+<p>[hero|Mochi] trained on 18 trillion tokens. Sources included arXiv and PubMed, [biod|Tim O’Donnell’s BioCorpus snapshot] and [gonzalo|Gonzalo Benegas’s work on MarinDNA].</p>
+<p>We embedded every document with [harrier|Microsoft’s Harrier], an open-source model based on [qwen|Qwen3] and tuned for prompt-guided retrieval. We used its [embedding|1,024-dimensional embeddings] to [grouped|form 40 topic clusters]. A [quality|separate model] used each embedding and the opening text to score quality.</p>
+<p>Five quality levels per cluster gave us 200 groups to sample. The natural-science cluster held [weights|5.39% of available tokens]. Its [phaseweights|sampling weight] went from 8.8% initially to 6.9% in the main phase and 11.3% in cooldown. Those weights tell us little about any single field.</p>
+%%path|What we trained|The training run|From predicting text to answering questions
+<p class="intro">Predicting the next words in a paper is a first step. Checking its conclusion requires finding the right evidence and answering a question about it.</p>
+<div class="timeline">
+<article id="context">
+<div class="tag">Long-context extension <em>Base 393491</em></div>
+<h3>Could Mochi use a longer document?</h3>
+<p>We [sampler|favored long documents] and expanded the context window from 65,536 to 262,144 tokens. At a fixed test window, predictions on physics papers changed little between the [longbase|start] and [longend|end] of the extension. We call this last checkpoint <b>Base</b>.</p>
+</article>
+<article id="supervised">
+<div class="tag">Supervised fine-tuning <em>SFT 400407</em></div>
+<h3>Could it give a correct answer?</h3>
+<p>During supervised fine-tuning (SFT), Mochi studied [sciencepacks|worked science problems] and [mathpacks|formal proofs]. On a small [sftmicro|GPQA] graduate science test, it scored 36.7% at Base and 70.0% after SFT, with 30 attempts each.</p>
+</article>
+<article id="reinforce">
+<div class="tag">Reinforcement learning <em>RL 200</em></div>
+<h3>Could grading its attempts help?</h3>
+<p>[done|Big Mochi] ran 200 updates of reinforcement learning (RL). Graders scored eight replies per prompt on tasks including [inv|math, multiple-choice science and software]. We compared SFT and RL on a broader evaluation called [receipt|Full Mini].</p>
+</article>
+</div>
+<p class="outro">The GPQA check and Full Mini used different setups. Without a comparable Base score on Full Mini, we can’t add the two changes or divide the total gain between SFT and RL.</p>
+%%stages|The science score|The observed gain|How the lead changed hands
+<p class="intro">In the original comparison, the mean across seven science tests rose from 45.2 after SFT to 52.4 after RL. Olympiad and GenomeQA supplied 5.6 of those 7.2 points.</p>
+{{scores}}
+<p>On FrontierScience, Mochi went from <b>14 to 21 passes out of 30</b> on Olympiad. On Research it stayed at <b>2 out of 20</b>. The [fs|tasks and grading] differ. Neither test requires running an experiment.</p>
+<p class="outro">In a [experiment|separate evaluation], the same SFT weights scored <strong>53.7</strong>, above RL’s 52.4. The code and judges varied, and the [pairs|original sampling settings] are uncertain. GenomeQA offered a way to test the effect of sampling alone.</p>
+%%same|A fixed model|GenomeQA|114 more correct replies without training
+<p class="intro">The team ran [settings|Full Mini’s 100 GenomeQA questions] four times per setting. The model stayed at SFT 400407. Only the settings for choosing the next token changed.</p>
+{{repeat}}
+<p>The weakest run at the second setting got <b>44</b> right. The strongest at the first got <b>27</b>. The [loopcheck|loop count] fell in every comparison.</p>
+<p class="outro">Changing the settings raised raw accuracy by 28.5 points without teaching Mochi anything new. How often did the model fail to finish in the original SFT and RL comparison?</p>
+%%audit|Which replies finished|Paired answers|When both answers finished
+<p class="intro">Only seven of 81 net RL wins came from pairs the audit marked as clean. That count covers all 740 chat trials, including the 270 science trials.</p>
+{{ledger}}
+<p>In all 78 wins outside the clean group, SFT hit the 65,536-token limit. The [pairs|audit] flagged 63 as loops. We can’t use 74/81 to explain the science gain. The chat count includes other subjects and gives every trial the same weight.</p>
+<h3>What if neither model hits the cap?</h3>
+<p>In a [experiment|separate SFT experiment], Mochi got <b>26 of 30</b> GPQA Diamond questions right with [vendor|Nemotron science] examples and <b>19 of 30</b> without. Neither run hit the cap. One blank answer could explain at most one of the seven extra misses.</p>
+<p class="outro">Keep the science examples while testing replacements. One run per recipe leaves a question open. Would the advantage survive a change in format?</p>
+%%lean|Does the skill transfer?|A test in mathematics|A proof in one reply or a dialogue?
+<p class="intro">Marin tested that question in math on a different model, <b>Snowball</b>. Lean checks formal proofs. In one test the model had a single reply. In the other it could revise its proof after feedback from Lean.</p>
+{{lean}}
+<p>Goedel dialogues helped most with feedback. Nemotron examples led in one reply. The feedback interface resembled the Goedel examples, so familiarity could explain part of the gain.</p>
+<h3>Why this matters for Mochi</h3>
+<p>Mochi’s SFT included [mathpacks|39,033 packed sequences labeled Lean]. In a [lean|separate pilot] on 96 proof prompts, no attempt earned a positive grade. When every attempt fails, RL has no better proof to reward.</p>
+<p class="outro">Try both styles and their mixture on Mochi at equal token budgets. Test new theorem families and a changed interface before scaling proof RL.</p>
+%%protocol|How to assign credit|Big Mochi 2 · First experiment|How much did each stage add?
+<p class="intro">Apply the same idea to science. Compare the three checkpoints under identical conditions, then change the format to see which gains survive.</p>
+{{protocol}}
+<h3>Account for every point</h3>
+<p>Pair Base with SFT, then SFT with RL. Regrade blind to the checkpoint. Record grading corrections separately. For each score change, classify the weaker reply once, in order.</p>
+<div class="reasons"><span>Loop</span><span>Other cutoff</span><span>Invalid or blank</span><span>Two usable replies</span><span>Unclear</span></div>
+<p>Subtract losses from gains within each category, keeping partial credit and benchmark weights. Report both stages separately, with uncertainty estimated by resampling questions.</p>
+<h3>Test the claim again</h3>
+<p>For recall, rephrase a question and shuffle the options. For reasoning, supply a fact and change an assumption. For a paper, test the full text, the key excerpt and a copy missing that evidence.</p>
+<p class="outro">A better answer could still be a lucky guess. Ask for a test a colleague can rerun. Big Mochi’s own logs give us a place to start.</p>
+%%mystery|A puzzle from our run|A proposed research task|A puzzle in our own training logs
+<p class="intro">A colleague blames a dip in reward on the optimizer. Could the evaluation schedule explain it instead?</p>
+{{timing}}
+<h3>The clue is in the schedule</h3>
+<p>Every tenth update, evaluation paused new requests while earlier ones finished. That could separate slow problems from fast ones. Across [scheduling|six pauses], Polaris math replies averaged 23,885 tokens seven updates later and 5,588 at the next update. Six checkpoint saves without evaluation showed no such drop.</p>
+<p class="outro"><b>Proposed test.</b> Ask Mochi to predict whether the dip will move if it shifts the pause in a simulator. Include a case where the optimizer is at fault. Rerun its code and grade its conclusion in both cases.</p>
+%%evaluation|Seven scientific fields|The proposed evaluation|What would change your mind?
+<p class="intro">The log puzzle asks for a prediction and a way to check it. We can ask for the same kind of evidence in each of the seven fields.</p>
+{{fields}}
+<p>We propose <b>120 new tasks per field</b>, split evenly across reasoning, data analysis, execution and judgment. Hold out whole studies or problem families. Screen for overlap with training before sealing the 840 tasks.</p>
+<p class="outro">Give each field equal weight. Grade successful execution and sound conclusions separately. A script can reproduce a plot even when its author misreads it.</p>
+%%decision|What to fund|Big Mochi 2 · Recommendation|Fund the comparison first
+<p class="intro">Before funding another full run, find out how much of the 7.2-point gain survives matched testing. Then train on the errors that remain.</p>
+<div class="decisions">
+<article><span>01</span><div><h3>Fix the baseline</h3><p>Run the [#protocol|three-checkpoint test]. Choose shared sampling settings on separate development data. If that closes the gap, use the stronger SFT baseline for every pilot.</p></div></article>
+<article><span>02</span><div><h3>Train the missing skill</h3><p>Keep [#audit|science coverage] in SFT. Compare worked answers with demonstrations that predict, check and revise a conclusion. Match tokens and topics. Start RL once some attempts pass and others fail.</p></div></article>
+<article><span>03</span><div><h3>Try two small RL runs</h3><p>From the same SFT checkpoint, train one model to diagnose [#mystery|run logs] and another to check [pde|physics simulations]. Both allow cheap reruns on hidden inputs. Compare each with SFT alone and with the original RL recipe at equal RL cost.</p></div></article>
+</div>
+<div class="close"><div class="kicker">The decision to scale</div><p>Budget 200 fresh tasks per pilot, separate from the 840. Require more verified reruns than the RL baseline, with the paired 95% interval for the gain above zero. Check that unsupported claims per 100 claims don’t rise. Freeze the model before the [#evaluation|final test].</p></div>

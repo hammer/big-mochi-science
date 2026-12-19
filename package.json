@@ -1,0 +1,11 @@
+{
+  "name": "big-mochi-science",
+  "private": true,
+  "scripts": {
+    "build": "myst build --html",
+    "start": "myst start"
+  },
+  "devDependencies": {
+    "mystmd": "1.15.0"
+  }
+}

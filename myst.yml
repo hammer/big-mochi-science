@@ -1,0 +1,12 @@
+version: 1
+project:
+  title: Big Mochi and science
+  description: What can we learn about scientific reasoning from two evaluations of the same checkpoint?
+  github: https://github.com/hammer/big-mochi-science
+  plugins:
+    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0/mystra.mjs
+  toc:
+    - file: index.md
+site:
+  title: Big Mochi and science
+  template: https://github.com/astra-project/astra-theme/releases/download/v0.1.0/astra-book-theme.zip

@@ -1,0 +1,8 @@
+field,proposed_test,reference
+AI research,Predict whether moving an evaluation pause shifts a reward dip. Include an optimizer fault as a control.,https://github.com/marin-community/marin/issues/12798#issuecomment-7819735365
+Physics,Change a simulation boundary and verify the energy balance.,https://github.com/pdebench/PDEBench
+Mathematics,Prove a held-out theorem through a different Lean interface.,https://github.com/trishullab/PutnamBench
+Biology,Test whether rainfall predicts flowering at sites excluded from fitting.,https://www.neonscience.org/data
+Chemistry,Check whether a spectrum rules out a competing structure.,https://arxiv.org/abs/2601.15763
+Materials science,Rerun a battery model under a new load and check the voltage prediction.,https://huggingface.co/datasets/OpenMOSS-Team/SWE-bench-Science/blob/997408298e8e4d09978b1120b95c4540d1a71bcb/data/tasks.csv
+Astronomy,Detect an injected transit and estimate false alarms on other stars.,https://archive.stsci.edu/missions-and-data/tess/data-products.html
