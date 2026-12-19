@@ -1,0 +1,55 @@
+{
+  "address": "interactive",
+  "content_hash": "sha256:37f1462f84ca5064c903a80da3885df5c23212f8d9e15288b5682c4762ab8a67",
+  "generated_by": {
+    "commit": "46b60c0a988d65883562851d2bcdc83025d9bef5",
+    "environment": {
+      "iri": "https://github.com/hammer/big-mochi-science/blob/46b60c0a988d65883562851d2bcdc83025d9bef5/uv.lock#cpython-3.12.3"
+    },
+    "finished": "2026-12-19T16:05:33.931Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:e3ccf910628cf9abdc6591166c128f46012500be259fd8f055740995daf503e5",
+        "entry": "original_prose",
+        "size": 10511
+      },
+      {
+        "content_hash": "sha256:bb50226de84eb10d2f46f3bcff76132a80c6a46ae823592333f406d5a3b1961b",
+        "entry": "original_links",
+        "size": 4971
+      },
+      {
+        "content_hash": "sha256:6d9d2ca2397b8fed2c3a19337c620dd631e0c11ec5b389be2532d455ef55d613",
+        "entry": "original_style",
+        "size": 159902
+      },
+      {
+        "content_hash": "sha256:ae70a48f386019786c8bbb82b87bcb54d6a8df518dda1b4f71c48f858563061a",
+        "entry": "original_script",
+        "size": 3848
+      },
+      {
+        "content_hash": "sha256:373676b782bf5fbde1c3746445500169564395ed45654a2d1d754a05c7a14ad3",
+        "entry": "font_notices",
+        "size": 14272
+      },
+      {
+        "content_hash": "sha256:ba117ac17ab1b030e90c651c28b395429f755ad7f24a4c372a41376076a73e2b",
+        "entry": "original_pdf",
+        "size": 111407
+      },
+      {
+        "content_hash": "sha256:3a1629f9abc89c532a0c38ead8444febd3b1e1fdc588ba45ef0c1eacd5f69cbb",
+        "entry": "original_figures",
+        "size": 15909
+      }
+    ],
+    "runner": {
+      "id": "big-mochi-science",
+      "version": "0.1.0"
+    },
+    "started": "2026-12-19T16:05:33.899Z"
+  },
+  "size": 387161,
+  "spec_version": "0.1.0"
+}

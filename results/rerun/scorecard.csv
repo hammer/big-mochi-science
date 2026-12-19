@@ -1,0 +1,8 @@
+benchmark,trials,SFT,RL,change
+FrontierScience Olympiad,30,60.0,70.0,10.0
+GenomeQA,100,50.0,37.0,-13.0
+PDBThink,30,25.7,36.5,10.8
+GPQA Diamond,30,86.7,83.3,-3.4
+PHYSICS-Verified,30,66.7,73.3,6.6
+FrontierScience Research,20,30.0,10.0,-20.0
+SuperGPQA-2500,30,56.7,56.7,0.0

@@ -1,0 +1,5 @@
+benchmark,training,single,feedback
+miniF2F,Goedel,0.72,34.95
+miniF2F,Nemotron,9.53,-0.76
+ProofNet-Verified,Goedel,-0.04,20.66
+ProofNet-Verified,Nemotron,3.08,0.17

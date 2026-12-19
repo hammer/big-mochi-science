@@ -1,0 +1,8 @@
+stage,measure,value,unit
+Pre-training,available_tokens,5.39,percent
+Pre-training,initial,8.79,percent
+Pre-training,main,6.85,percent
+Pre-training,cooldown,11.28,percent
+SFT,Lean,39033,packs
+SFT,Science_v2,36270,packs
+SFT,Vendor,35624,packs

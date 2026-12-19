@@ -1,0 +1,3 @@
+temperature,top_p,replies,correct,capped,loops,accuracy
+0.6,0.95,400,87,243,240,21.75
+1.0,1.0,400,201,9,4,50.25

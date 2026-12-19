@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 478" role="img" aria-labelledby="title desc">
+<title id="title">RL score minus each SFT score</title>
+<desc id="desc">Each row compares the same RL checkpoint with two evaluations of SFT. Positive bars favor RL.</desc>
+<rect width="900" height="478" fill="#f6f8f6" rx="10"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#14363b" font-size="16">
+<text x="26" y="40" text-anchor="start" font-size="25" fill="#14363b" font-weight="bold">Where did RL score higher?</text>
+<text x="26" y="68" text-anchor="start" font-size="17" fill="#14363b" font-weight="normal">Difference in points per benchmark. Bars to the right of zero favor RL.</text>
+<text x="416" y="108" text-anchor="middle" font-size="18" fill="#14363b" font-weight="bold">Original SFT</text>
+<path d="M416,123 v301" stroke="#799393" stroke-width="1.4"/>
+<text x="720" y="108" text-anchor="middle" font-size="18" fill="#14363b" font-weight="bold">SFT rerun</text>
+<path d="M720,123 v301" stroke="#799393" stroke-width="1.4"/>
+<text x="26" y="152" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">FrontierScience Olympiad</text>
+<rect x="416" y="138" width="89.47" height="16" fill="#007667" rx="2"/>
+<text x="512.47" y="151" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+23.3</text>
+<rect x="720" y="138" width="38.4" height="16" fill="#007667" rx="2"/>
+<text x="765.4" y="151" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+10.0</text>
+<text x="26" y="195" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">GenomeQA</text>
+<rect x="416" y="181" width="60.29" height="16" fill="#007667" rx="2"/>
+<text x="483.29" y="194" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+15.7</text>
+<rect x="670.08" y="181" width="49.92" height="16" fill="#b64928" rx="2"/>
+<text x="663.08" y="194" text-anchor="end" font-size="15" fill="#b64928" font-weight="bold">-13.0</text>
+<text x="26" y="238" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">PDBThink</text>
+<rect x="416" y="224" width="31.1" height="16" fill="#007667" rx="2"/>
+<text x="454.1" y="237" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+8.1</text>
+<rect x="720" y="224" width="41.47" height="16" fill="#007667" rx="2"/>
+<text x="768.47" y="237" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+10.8</text>
+<text x="26" y="281" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">GPQA Diamond</text>
+<rect x="416" y="267" width="12.67" height="16" fill="#007667" rx="2"/>
+<text x="435.67" y="280" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+3.3</text>
+<rect x="706.94" y="267" width="13.06" height="16" fill="#b64928" rx="2"/>
+<text x="699.94" y="280" text-anchor="end" font-size="15" fill="#b64928" font-weight="bold">-3.4</text>
+<text x="26" y="324" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">PHYSICS-Verified</text>
+<rect x="416" y="310" width="12.67" height="16" fill="#007667" rx="2"/>
+<text x="435.67" y="323" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+3.3</text>
+<rect x="720" y="310" width="25.34" height="16" fill="#007667" rx="2"/>
+<text x="752.34" y="323" text-anchor="start" font-size="15" fill="#007667" font-weight="bold">+6.6</text>
+<text x="26" y="367" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">FrontierScience Research</text>
+<text x="423.0" y="366" text-anchor="start" font-size="15" fill="#14363b" font-weight="bold">0.0</text>
+<rect x="643.2" y="353" width="76.8" height="16" fill="#b64928" rx="2"/>
+<text x="636.2" y="366" text-anchor="end" font-size="15" fill="#b64928" font-weight="bold">-20.0</text>
+<text x="26" y="410" text-anchor="start" font-size="16" fill="#14363b" font-weight="normal">SuperGPQA-2500</text>
+<rect x="403.33" y="396" width="12.67" height="16" fill="#b64928" rx="2"/>
+<text x="396.33" y="409" text-anchor="end" font-size="15" fill="#b64928" font-weight="bold">-3.3</text>
+<text x="727.0" y="409" text-anchor="start" font-size="15" fill="#14363b" font-weight="bold">0.0</text>
+<text x="26" y="454" text-anchor="start" font-size="15" fill="#3b5b60" font-weight="normal">Full Mini science subset   /   Each benchmark contributes equally to the mean.</text>
+</g></svg>

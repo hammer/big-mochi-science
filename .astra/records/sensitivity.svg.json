@@ -1,0 +1,30 @@
+{
+  "address": "sensitivity",
+  "content_hash": "sha256:cf4a2af9a5a2ef8fba4ea0d6f98d1c054d4cd7b39d91b2e2294eb1d59a5612f3",
+  "generated_by": {
+    "commit": "46b60c0a988d65883562851d2bcdc83025d9bef5",
+    "environment": {
+      "iri": "https://github.com/hammer/big-mochi-science/blob/46b60c0a988d65883562851d2bcdc83025d9bef5/uv.lock#cpython-3.12.3"
+    },
+    "finished": "2026-12-19T16:05:33.543Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:33ec3978a5d37add8f4d24b30f0490192629566be46c404d3fa789fb0564b010",
+        "entry": "scorecard#original",
+        "size": 267
+      },
+      {
+        "content_hash": "sha256:0e3c00f20f4683097d877cfd93617abd167e064c59abdb72380386ec21d4241e",
+        "entry": "scorecard#rerun",
+        "size": 271
+      }
+    ],
+    "runner": {
+      "id": "big-mochi-science",
+      "version": "0.1.0"
+    },
+    "started": "2026-12-19T16:05:33.514Z"
+  },
+  "size": 4389,
+  "spec_version": "0.1.0"
+}
